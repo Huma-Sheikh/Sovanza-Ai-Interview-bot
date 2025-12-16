@@ -1,0 +1,81 @@
+name: interviewrep
+region: nyc
+
+services:
+  # Backend API Service
+  - name: backend
+    github:
+      repo: YOUR_GITHUB_USERNAME/YOUR_REPO_NAME
+      branch: main
+      deploy_on_push: true
+    source_dir: backend
+    build_command: npm install
+    run_command: npm start
+    environment_slug: node-js
+    instance_count: 1
+    instance_size_slug: basic-xxs
+    http_port: 3001
+    health_check:
+      http_path: /health
+      initial_interval_seconds: 10
+      period_seconds: 10
+      timeout_seconds: 5
+      success_threshold: 1
+      failure_threshold: 3
+    envs:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3001"
+      - key: MONGODB_URI
+        value: ${db.MONGODB_URI}
+        scope: RUN_TIME
+      - key: JWT_SECRET
+        value: ${JWT_SECRET}
+        scope: RUN_TIME
+      - key: STRIPE_SECRET_KEY
+        value: ${STRIPE_SECRET_KEY}
+        scope: RUN_TIME
+      - key: EMAIL_USER
+        value: ${EMAIL_USER}
+        scope: RUN_TIME
+      - key: EMAIL_PASSWORD
+        value: ${EMAIL_PASSWORD}
+        scope: RUN_TIME
+
+  # Frontend Service (Static Site)
+  - name: frontend
+    github:
+      repo: YOUR_GITHUB_USERNAME/YOUR_REPO_NAME
+      branch: main
+      deploy_on_push: true
+    source_dir: frontend
+    build_command: npm install && npm run build
+    # For static sites, use nginx or serve the dist folder
+    # Option 1: Use static site (recommended)
+    type: static_site
+    output_dir: dist
+    catchall_document: index.html
+    # Option 2: If using Node.js service, use serve package
+    # run_command: npx serve -s dist -l 5173
+    # environment_slug: node-js
+    # http_port: 5173
+    health_check:
+      http_path: /
+      initial_interval_seconds: 10
+      period_seconds: 10
+      timeout_seconds: 5
+      success_threshold: 1
+      failure_threshold: 3
+    envs:
+      - key: VITE_API_URL
+        value: /api
+        scope: BUILD_TIME
+
+databases:
+  - name: db
+    engine: MONGODB
+    version: "7"
+    production: false
+    cluster_name: interviewrep-db
+

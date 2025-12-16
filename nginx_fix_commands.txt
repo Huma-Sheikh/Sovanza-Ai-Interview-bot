@@ -1,0 +1,92 @@
+# ============================================
+# FIX NGINX CONFIGURATION
+# ============================================
+# Run these commands on your server:
+
+# 1. Edit the nginx config file
+sudo nano /etc/nginx/sites-available/interview-frontend
+
+# 2. Replace the entire content with this:
+
+server {
+    listen 80;
+    server_name _;
+
+    # FIXED: Changed 'build' to 'dist' (Vite builds to dist)
+    root /var/www/Interview_chat/frontend/dist;
+    index index.html index.htm;
+
+    # ADDED: Proxy API requests to backend
+    location /api {
+        proxy_pass http://localhost:3001;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # Serve frontend - React Router support
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # Cache static assets
+    location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+}
+
+# 3. Save and exit (Ctrl+X, then Y, then Enter)
+
+# 4. Test nginx configuration
+sudo nginx -t
+
+# 5. Reload nginx
+sudo systemctl reload nginx
+
+# 6. Verify the dist folder exists
+ls -la /var/www/Interview_chat/frontend/dist
+
+# ============================================
+# NEXT STEPS: Backend Setup
+# ============================================
+
+# 1. Install backend dependencies
+cd /var/www/Interview_chat/backend
+npm install
+
+# 2. Create backend .env file
+nano /var/www/Interview_chat/backend/.env
+
+# Add these variables (replace with your actual values):
+# PORT=3001
+# NODE_ENV=production
+# MONGODB_URI=mongodb://localhost:27017/interviewrep
+# JWT_SECRET=your-secret-key-here
+# STRIPE_SECRET_KEY=sk_live_xxxxx
+# STRIPE_WEBHOOK_SECRET=whsec_xxxxx
+# EMAIL_USER=your-email@gmail.com
+# EMAIL_PASSWORD=your-app-password
+
+# 3. Install PM2
+sudo npm install -g pm2
+
+# 4. Start backend with PM2
+cd /var/www/Interview_chat
+pm2 start backend/index.js --name interviewrep-backend
+pm2 save
+pm2 startup
+# Follow the instructions shown
+
+# 5. Check backend status
+pm2 status
+pm2 logs interviewrep-backend
+
+# 6. Test backend health
+curl http://localhost:3001/health
+
+# 7. Test through nginx
+curl http://localhost/api/health
+
