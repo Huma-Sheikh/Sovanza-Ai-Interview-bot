@@ -184,9 +184,11 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
               {/* Avatar and Brand Section */}
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-semibold text-lg">
-                    Ai
-                  </div>
+                  <img 
+                    src="/logo.svg" 
+                    alt="Logo" 
+                    className="w-12 h-12 object-contain"
+                  />
                   <div>
                     <div className="text-xl font-semibold text-gray-900">Ai</div>
                     <div className="text-xs text-gray-500">AI-powered interviews</div>
@@ -419,11 +421,11 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
           <button
             type="submit"
             disabled={loading || (isSignUp && (passwordErrors.length > 0 || !passwordsMatch))}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 px-4 rounded-lg font-medium transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full bg-[#87CEEB] hover:bg-[#6BB6D6] text-[#304E77] py-3 px-4 rounded-lg font-medium transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? (
               <span className="flex items-center justify-center gap-2">
-                <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                <div className="w-4 h-4 border-2 border-[#304E77]/30 border-t-[#304E77] rounded-full animate-spin"></div>
                 Please wait...
               </span>
             ) : (

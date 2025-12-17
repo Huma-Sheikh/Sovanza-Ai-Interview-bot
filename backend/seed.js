@@ -123,30 +123,41 @@ const templates = [
   },
 ];
 
+// Admin credentials from environment variables
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@interviewrep.com';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'Admin@2024!Secure';
+const ADMIN_NAME = process.env.ADMIN_NAME || 'System Administrator';
+const ADMIN_CREDITS = parseInt(process.env.ADMIN_CREDITS || '999999', 10);
+
 async function seed() {
   try {
     await mongoose.connect(MONGODB_URI);
     console.log('Connected to MongoDB');
 
     // Create admin user if it doesn't exist
-    const adminEmail = 'admin@gmail.com';
-    let adminUser = await User.findOne({ email: adminEmail });
+    let adminUser = await User.findOne({ email: ADMIN_EMAIL });
     
     if (!adminUser) {
+      // Validate password strength if provided via env
+      if (process.env.ADMIN_PASSWORD && ADMIN_PASSWORD.length < 8) {
+        console.warn('Warning: Admin password should be at least 8 characters long');
+      }
+
       adminUser = new User({
-        email: adminEmail,
-        password: 'admin123', // Will be hashed by pre-save hook
+        email: ADMIN_EMAIL,
+        password: ADMIN_PASSWORD, // Will be hashed by pre-save hook
+        isVerified: true, // Auto-verify admin accounts
       });
       await adminUser.save();
-      console.log('Created admin user');
+      console.log(`Created admin user: ${ADMIN_EMAIL}`);
 
       // Create admin profile
       const adminProfile = new Profile({
         userId: adminUser._id,
-        email: adminEmail,
-        fullName: 'Admin User',
+        email: ADMIN_EMAIL,
+        fullName: ADMIN_NAME,
         role: 'admin',
-        credits: 999999, // Unlimited credits for admin
+        credits: ADMIN_CREDITS,
         subscriptionPlan: 'enterprise',
       });
       await adminProfile.save();
@@ -154,14 +165,65 @@ async function seed() {
       adminUser.profile = adminProfile._id;
       await adminUser.save();
       console.log('Created admin profile');
+      
+      // Display credentials (only in development)
+      if (process.env.NODE_ENV !== 'production') {
+        console.log('\n====================================');
+        console.log('ADMIN CREDENTIALS:');
+        console.log(`Email: ${ADMIN_EMAIL}`);
+        console.log(`Password: ${ADMIN_PASSWORD}`);
+        console.log('====================================\n');
+      }
     } else {
-      console.log('Admin user already exists');
-      // Ensure admin profile has admin role
+      console.log(`Admin user already exists: ${ADMIN_EMAIL}`);
+      
+      // Always update password if it doesn't match (whether from env or default)
+      const isMatch = await adminUser.comparePassword(ADMIN_PASSWORD);
+      if (!isMatch) {
+        adminUser.password = ADMIN_PASSWORD;
+        await adminUser.save();
+        console.log('Updated admin password');
+        if (process.env.NODE_ENV !== 'production') {
+          console.log(`New password: ${ADMIN_PASSWORD}`);
+        }
+      } else {
+        console.log('Admin password is already up to date');
+      }
+      
+      // Ensure admin profile has admin role and correct details
       const adminProfile = await Profile.findOne({ userId: adminUser._id });
-      if (adminProfile && adminProfile.role !== 'admin') {
-        adminProfile.role = 'admin';
-        await adminProfile.save();
-        console.log('Updated admin profile role');
+      if (adminProfile) {
+        let updated = false;
+        if (adminProfile.role !== 'admin') {
+          adminProfile.role = 'admin';
+          updated = true;
+        }
+        if (ADMIN_NAME && adminProfile.fullName !== ADMIN_NAME) {
+          adminProfile.fullName = ADMIN_NAME;
+          updated = true;
+        }
+        if (adminProfile.credits !== ADMIN_CREDITS) {
+          adminProfile.credits = ADMIN_CREDITS;
+          updated = true;
+        }
+        if (updated) {
+          await adminProfile.save();
+          console.log('Updated admin profile');
+        }
+      } else {
+        // Create profile if it doesn't exist
+        const newAdminProfile = new Profile({
+          userId: adminUser._id,
+          email: ADMIN_EMAIL,
+          fullName: ADMIN_NAME,
+          role: 'admin',
+          credits: ADMIN_CREDITS,
+          subscriptionPlan: 'enterprise',
+        });
+        await newAdminProfile.save();
+        adminUser.profile = newAdminProfile._id;
+        await adminUser.save();
+        console.log('Created missing admin profile');
       }
     }
 
