@@ -1,4 +1,4 @@
-import React from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import {
@@ -10,6 +10,7 @@ import {
   Tag,
   ChevronUp,
   ChevronDown,
+  LogOut,
 } from 'lucide-react';
 
 interface VentureSidebarProps {
@@ -18,9 +19,28 @@ interface VentureSidebarProps {
 }
 
 export function VentureSidebar({ activeItem, onItemChange }: VentureSidebarProps) {
-  const { profile } = useAuth();
+  const { profile, signOut } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+  const [isProfileExpanded, setIsProfileExpanded] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsProfileExpanded(false);
+      }
+    };
+
+    if (isProfileExpanded) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isProfileExpanded]);
 
   // Determine active item from location
   const getActiveItem = () => {
@@ -82,7 +102,6 @@ export function VentureSidebar({ activeItem, onItemChange }: VentureSidebarProps
       <div className="p-6 border-b border-slate-100">
         <div className="flex items-center gap-3">
           <div className="w-12 h-12 bg-[#304E77] rounded-full flex items-center justify-center flex-shrink-0">
-            <div className="w-6 h-6 bg-white rounded-full"></div>
           </div>
           <div>
             <h2 className="font-semibold text-slate-900 text-lg">Venture Studio</h2>
@@ -120,7 +139,7 @@ export function VentureSidebar({ activeItem, onItemChange }: VentureSidebarProps
 
       {/* User Profile */}
       {profile && (
-        <div className="p-4 border-t border-slate-100">
+        <div className="p-4 border-t border-slate-100 relative">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-slate-300 rounded-full flex items-center justify-center overflow-hidden flex-shrink-0">
               {profile.avatarUrl ? (
@@ -143,9 +162,33 @@ export function VentureSidebar({ activeItem, onItemChange }: VentureSidebarProps
                 Partner • Global Ventures
               </p>
             </div>
-            <button className="text-slate-400 hover:text-slate-600 flex-shrink-0">
-              <ChevronUp className="w-4 h-4" />
-            </button>
+            <div className="flex-shrink-0 relative" ref={dropdownRef}>
+              <button
+                onClick={() => setIsProfileExpanded(!isProfileExpanded)}
+                className="text-slate-400 hover:text-slate-600 transition-colors p-1"
+              >
+                {isProfileExpanded ? (
+                  <ChevronUp className="w-4 h-4" />
+                ) : (
+                  <ChevronDown className="w-4 h-4" />
+                )}
+              </button>
+              
+              {isProfileExpanded && (
+                <div className="absolute bottom-full right-0 mb-2 w-48 bg-white rounded-lg shadow-lg border border-slate-200 py-2 z-50">
+                  <button
+                    onClick={async () => {
+                      await signOut();
+                      navigate('/admin/login');
+                    }}
+                    className="w-full flex items-center gap-3 px-4 py-2.5 text-slate-700 hover:bg-slate-100 transition-colors font-medium text-left"
+                  >
+                    <LogOut className="w-5 h-5" />
+                    <span>Logout</span>
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       )}

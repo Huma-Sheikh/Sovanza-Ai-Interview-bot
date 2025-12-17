@@ -4,10 +4,7 @@ import {
   Archive,
   Settings,
   HelpCircle,
-  Menu,
-  X,
   User,
-  LogOut,
   BarChart3,
   FileText,
   CreditCard,
@@ -21,12 +18,12 @@ import {
 interface SidebarProps {
   activeView: string;
   onViewChange: (view: string) => void;
-  isCollapsed: boolean;
-  onToggleCollapse: () => void;
+  isCollapsed?: boolean;
+  onToggleCollapse?: () => void;
 }
 
-export function Sidebar({ activeView, onViewChange, isCollapsed, onToggleCollapse }: SidebarProps) {
-  const { profile, signOut } = useAuth();
+export function Sidebar({ activeView, onViewChange }: SidebarProps) {
+  const { profile } = useAuth();
 
   const navItems = [
     { id: 'explore', label: 'Explore', icon: Target },
@@ -56,13 +53,17 @@ export function Sidebar({ activeView, onViewChange, isCollapsed, onToggleCollaps
       }}
     >
       {/* Logo/Avatar at top */}
-      <div className="w-12 h-12 bg-[#87CEEB] rounded-full flex items-center justify-center mb-6 mx-auto">
-        <span className="text-white font-bold text-lg">Ai</span>
+      <div className="flex items-center justify-center mb-6 mx-auto">
+        <img 
+          src="/user-logo.svg" 
+          alt="Logo" 
+          className="w-12 h-12 object-contain"
+        />
       </div>
 
       {/* Top Navigation - Only first 4 items */}
       <nav className="flex flex-col gap-3 w-full px-2">
-        {topNavItems.map((item, index) => {
+        {topNavItems.map((item) => {
           const Icon = item.icon;
           const isActive = activeView === item.id;
           const isNotifications = item.id === 'notifications';
