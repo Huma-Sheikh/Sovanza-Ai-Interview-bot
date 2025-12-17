@@ -59,11 +59,13 @@ export function AdminLogin() {
   return (
     <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4">
       <div className="bg-white rounded-2xl shadow-lg p-8 max-w-md w-full">
-        {/* AI Icon */}
+        {/* Logo */}
         <div className="flex justify-center mb-6">
-          <div className="w-16 h-16 bg-blue-400 rounded-full flex items-center justify-center text-white font-semibold text-xl">
-            AI
-          </div>
+          <img 
+            src="/logo.svg" 
+            alt="Logo" 
+            className="w-16 h-16 object-contain"
+          />
         </div>
 
         {/* Title */}
@@ -119,7 +121,7 @@ export function AdminLogin() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-blue-800 hover:bg-blue-900 text-white py-3 px-4 rounded-lg font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full bg-[#87CEEB] hover:bg-[#6BB6D6] text-[#304E77] py-3 px-4 rounded-lg font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? 'Logging in...' : 'Login'}
           </button>

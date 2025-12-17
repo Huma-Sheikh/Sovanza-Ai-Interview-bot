@@ -29,9 +29,11 @@ export function PortalSelection() {
     <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4">
       <div className="bg-white rounded-2xl shadow-lg p-8 max-w-md w-full">
         <div className="text-center mb-8">
-          <div className="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center text-white font-semibold text-2xl mx-auto mb-4">
-            AI
-          </div>
+          <img 
+            src="/logo.svg" 
+            alt="Logo" 
+            className="w-16 h-16 object-contain mx-auto mb-4"
+          />
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Welcome</h1>
           <p className="text-gray-600">Choose your portal to continue</p>
         </div>
@@ -39,7 +41,7 @@ export function PortalSelection() {
         <div className="space-y-4">
           <button
             onClick={() => navigate('/login')}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 px-6 rounded-lg font-semibold text-lg transition-colors shadow-md hover:shadow-lg"
+            className="w-full bg-[#87CEEB] hover:bg-[#6BB6D6] text-[#304E77] py-4 px-6 rounded-lg font-semibold text-lg transition-colors shadow-md hover:shadow-lg"
           >
             Job Portal
           </button>

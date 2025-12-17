@@ -79,12 +79,12 @@ export function VentureProfilesDashboard({
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex">
+    <div className="min-h-screen bg-slate-50 flex p-4 gap-4">
       {/* Sidebar */}
       <VentureSidebar />
 
-      {/* Main Content */}
-      <div className="flex-1 flex flex-col overflow-hidden">
+      {/* Main Content Container */}
+      <div className="flex-1 bg-white rounded-2xl shadow-lg flex flex-col overflow-hidden">
         {/* Header */}
         <div className="bg-white border-b border-slate-200 px-8 py-6">
           <div className="flex items-start justify-between mb-6">
@@ -97,7 +97,7 @@ export function VentureProfilesDashboard({
             </div>
             <button
               onClick={handleNewVenture}
-              className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium flex items-center gap-2"
+              className="px-4 py-2 bg-[#304E77] text-white rounded-lg hover:bg-[#253A5C] transition-colors font-medium flex items-center gap-2"
             >
               <Plus className="w-4 h-4" />
               New Venture
@@ -116,11 +116,11 @@ export function VentureProfilesDashboard({
                   setSearchQuery(e.target.value);
                   setCurrentPage(1); // Reset to first page on search
                 }}
-                className="w-full pl-10 pr-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="w-full pl-10 pr-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white"
               />
             </div>
             {profile && (
-              <div className="w-10 h-10 bg-slate-300 rounded-full flex items-center justify-center overflow-hidden">
+              <div className="w-10 h-10 bg-slate-300 rounded-full flex items-center justify-center overflow-hidden border border-slate-200">
                 {profile.avatarUrl ? (
                   <img
                     src={profile.avatarUrl}
@@ -151,7 +151,7 @@ export function VentureProfilesDashboard({
         </div>
 
         {/* Venture Cards Grid */}
-        <div className="flex-1 overflow-y-auto px-8 py-6">
+        <div className="flex-1 overflow-y-auto bg-slate-50 px-8 py-6">
           {paginatedVentures.length === 0 ? (
             <div className="text-center py-12">
               <p className="text-slate-600 text-lg">No ventures found</p>
@@ -175,7 +175,7 @@ export function VentureProfilesDashboard({
                       onClick={() => setCurrentPage(page)}
                       className={`px-2 py-1 text-sm ${
                         currentPage === page
-                          ? 'bg-blue-600 text-white font-medium rounded'
+                          ? 'bg-[#304E77] text-white font-medium rounded'
                           : 'text-slate-600 hover:text-slate-900'
                       }`}
                     >

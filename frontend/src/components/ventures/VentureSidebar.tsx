@@ -67,7 +67,7 @@ export function VentureSidebar({ activeItem, onItemChange }: VentureSidebarProps
   };
 
   const navItems = [
-    { id: 'ventures', label: '88 Ventures', icon: LayoutGrid },
+    { id: 'ventures', label: 'Ventures', icon: LayoutGrid },
     { id: 'engine', label: 'Engine', icon: Settings },
     { id: 'faqs', label: 'FAQs', icon: HelpCircle },
     { id: 'jobs', label: 'Jobs', icon: Briefcase },
@@ -76,15 +76,16 @@ export function VentureSidebar({ activeItem, onItemChange }: VentureSidebarProps
   ];
 
   return (
-    <div className="w-64 bg-white border-r border-slate-200 flex flex-col h-screen">
+    <div className="w-64 bg-slate-50/50 flex flex-col h-screen">
+      <div className="bg-white rounded-2xl shadow-lg flex flex-col h-full">
       {/* Header */}
-      <div className="p-6 border-b border-slate-200">
+      <div className="p-6 border-b border-slate-100">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center">
-            <div className="w-3 h-3 bg-white rounded-full"></div>
+          <div className="w-12 h-12 bg-[#304E77] rounded-full flex items-center justify-center flex-shrink-0">
+            <div className="w-6 h-6 bg-white rounded-full"></div>
           </div>
           <div>
-            <h2 className="font-semibold text-slate-900">Venture Studio</h2>
+            <h2 className="font-semibold text-slate-900 text-lg">Venture Studio</h2>
             <p className="text-xs text-slate-500">Profiles engine</p>
           </div>
         </div>
@@ -92,10 +93,10 @@ export function VentureSidebar({ activeItem, onItemChange }: VentureSidebarProps
 
       {/* Navigation */}
       <div className="flex-1 py-4">
-        <div className="px-4 mb-2">
+        <div className="px-6 mb-2">
           <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">WORKSPACE</p>
         </div>
-        <nav className="space-y-1">
+        <nav className="space-y-1 px-3">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = currentActiveItem === item.id;
@@ -103,9 +104,9 @@ export function VentureSidebar({ activeItem, onItemChange }: VentureSidebarProps
               <button
                 key={item.id}
                 onClick={() => handleNavigation(item.id)}
-                className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg transition-colors ${
+                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-colors ${
                   isActive
-                    ? 'bg-blue-600 text-white'
+                    ? 'bg-[#304E77] text-white'
                     : 'text-slate-700 hover:bg-slate-100'
                 }`}
               >
@@ -119,9 +120,9 @@ export function VentureSidebar({ activeItem, onItemChange }: VentureSidebarProps
 
       {/* User Profile */}
       {profile && (
-        <div className="p-4 border-t border-slate-200">
+        <div className="p-4 border-t border-slate-100">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-slate-300 rounded-full flex items-center justify-center overflow-hidden">
+            <div className="w-10 h-10 bg-slate-300 rounded-full flex items-center justify-center overflow-hidden flex-shrink-0">
               {profile.avatarUrl ? (
                 <img
                   src={profile.avatarUrl}
@@ -129,25 +130,26 @@ export function VentureSidebar({ activeItem, onItemChange }: VentureSidebarProps
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <span className="text-slate-600 text-xs font-medium">
+                <span className="text-slate-600 text-sm font-medium">
                   {profile.fullName?.charAt(0) || 'A'}
                 </span>
               )}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-slate-900 truncate">
+              <p className="text-sm font-semibold text-slate-900 truncate">
                 {profile.fullName || 'Admin User'}
               </p>
               <p className="text-xs text-slate-500 truncate">
                 Partner • Global Ventures
               </p>
             </div>
-            <button className="text-slate-400 hover:text-slate-600">
+            <button className="text-slate-400 hover:text-slate-600 flex-shrink-0">
               <ChevronUp className="w-4 h-4" />
             </button>
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }

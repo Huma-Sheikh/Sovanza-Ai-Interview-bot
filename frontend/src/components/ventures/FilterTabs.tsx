@@ -22,7 +22,7 @@ export function FilterTabs({ filters, activeFilter, onFilterChange, syncStatus }
           onClick={() => onFilterChange(filter.id)}
           className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
             activeFilter === filter.id
-              ? 'bg-blue-600 text-white'
+              ? 'bg-[#304E77] text-white'
               : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
           }`}
         >
