@@ -105,7 +105,11 @@ const getStatusColor = (status: Opportunity['status']) => {
   }
 };
 
-export function Explore() {
+interface ExploreProps {
+  onOpportunityClick?: (opportunityId: string) => void;
+}
+
+export function Explore({ onOpportunityClick }: ExploreProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedRole, setSelectedRole] = useState('All roles');
   const [savedFilter, setSavedFilter] = useState(false);
@@ -166,6 +170,7 @@ export function Explore() {
         {filteredOpportunities.map((opportunity) => (
           <div
             key={opportunity.id}
+            onClick={() => onOpportunityClick?.(opportunity.id)}
             className="border-2 border-dashed border-[#87CEEB] rounded-lg p-6 hover:border-solid hover:shadow-md transition-all cursor-pointer"
           >
             <div className="flex items-start justify-between mb-3">
