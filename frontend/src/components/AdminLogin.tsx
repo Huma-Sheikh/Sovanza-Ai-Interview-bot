@@ -11,9 +11,13 @@ export function AdminLogin() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    // If user is already authenticated, redirect to dashboard
+    // If user is already authenticated, redirect to admin dashboard
     if (!authLoading && user && profile) {
-      navigate('/dashboard', { replace: true });
+      if (profile.role === 'admin') {
+        navigate('/admin/dashboard', { replace: true });
+      } else {
+        navigate('/dashboard', { replace: true });
+      }
     }
   }, [user, profile, authLoading, navigate]);
 
@@ -27,8 +31,11 @@ export function AdminLogin() {
       if (error) {
         setError('Invalid username or password. Please try again.');
       } else {
-        // Redirect to dashboard after successful login
-        navigate('/dashboard');
+        // Redirect to admin dashboard after successful login
+        // The profile will be available after signIn completes
+        setTimeout(() => {
+          navigate('/admin/dashboard');
+        }, 100);
       }
     } catch (err: any) {
       setError('Invalid username or password. Please try again.');
